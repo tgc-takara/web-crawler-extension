@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Web Crawler</h1>
+
+  <div class="form-group">
+    <label for="url">URL</label>
+    <input type="url" id="url" placeholder="https://example.com">
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="depth">Depth</label>
+      <select id="depth">
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2" selected>2</option>
+        <option value="3">3</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="delay">Interval</label>
+      <select id="delay">
+        <option value="500">0.5s</option>
+        <option value="1000" selected>1s</option>
+        <option value="2000">2s</option>
+      </select>
+    </div>
+  </div>
+
+  <button id="crawl-btn" class="primary">Crawl</button>
+
+  <div id="progress-section" class="hidden">
+    <div class="progress-bar">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+    <p id="progress-text">0 pages fetched</p>
+  </div>
+
+  <div id="result-section" class="hidden">
+    <div class="result-actions">
+      <button id="zip-btn">ZIP Download</button>
+      <button id="copy-btn">Copy to Clipboard</button>
+    </div>
+    <ul id="page-list"></ul>
+  </div>
+
+  <script src="lib/turndown.js"></script>
+  <script src="lib/jszip.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
